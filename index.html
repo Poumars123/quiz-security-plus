@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompTIA Security+ SY0-701 | Simulateur d'examen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-haltered"></i>
+                <span>Test<span>Security</span>+</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Accueil</a>
+                <a href="#" class="nav-link" data-page="exam"><i class="fas fa-question-circle"></i> Examen</a>
+                <a href="#" class="nav-link" data-page="results"><i class="fas fa-chart-line"></i> Résultats</a>
+            </div>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app">
+        <!-- PAGE ACCUEIL -->
+        <div id="homePage" class="page active">
+            <div class="container home-container">
+                <div class="hero">
+                    <h1>CompTIA Security+</h1>
+                    <h2>SecuTrainer - Simulateur d'examen</h2>
+                    <p>110 questions • 90 minutes • Aléatoire à chaque session</p>
+                </div>
+
+                <div class="exam-info">
+                    <div class="info-card">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Pondération des domaines</h3>
+                        <ul>
+                            <li><span>1.0 General Security Concepts</span> <span>12%</span></li>
+                            <li><span>2.0 Threats & Vulnerabilities</span> <span>22%</span></li>
+                            <li><span>3.0 Security Architecture</span> <span>18%</span></li>
+                            <li><span>4.0 Security Operations</span> <span>28%</span></li>
+                            <li><span>5.0 Program Management</span> <span>20%</span></li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Détails de l'examen</h3>
+                        <ul>
+                            <li><i class="fas fa-list"></i> 110 questions</li>
+                            <li><i class="fas fa-random"></i> Ordre aléatoire</li>
+                            <li><i class="fas fa-hourglass-half"></i> 90 minutes chronométrées</li>
+                            <li><i class="fas fa-check-double"></i> Score requis: ~750/900</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-sliders-h"></i>
+                        <h3>Paramètres</h3>
+                        <label class="switch-label">
+                            <input type="checkbox" id="timerToggle" checked>
+                            <span>Activer le timer (90 min)</span>
+                        </label>
+                        <label class="switch-label">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span>Activer les sons</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="startExamBtn" class="btn-primary btn-large">
+                    <i class="fas fa-play"></i> Commencer l'examen
+                </button>
+
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-language"></i>
+                        <span>Interface en français - Questions en anglais</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-simple"></i>
+                        <span>Revue complète à la fin avec explications</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE EXAMEN -->
+        <div id="examPage" class="page">
+            <div class="container exam-container">
+                <div class="exam-header">
+                    <div class="timer" id="timer">90:00</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="score-badge" id="scoreBadge">0/110</div>
+                </div>
+
+                <div class="question-card" id="questionCard">
+                    <div class="domain-badge" id="domainBadge"></div>
+                    <div class="question-text" id="questionText"></div>
+                    <div class="options" id="optionsContainer"></div>
+                    <div class="nav-buttons">
+                        <button id="prevBtn" class="btn-secondary"><i class="fas fa-arrow-left"></i> Précédent</button>
+                        <span class="question-counter" id="questionCounter">Question 1 / 110</span>
+                        <button id="nextBtn" class="btn-secondary">Suivant <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <button id="submitExamBtn" class="btn-primary btn-submit">
+                        <i class="fas fa-check-circle"></i> Terminer l'examen
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE RÉSULTATS -->
+        <div id="resultsPage" class="page">
+            <div class="container results-container">
+                <h1><i class="fas fa-chart-line"></i> Résultats de l'examen</h1>
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-inner">
+                        <span class="score-number" id="finalScore">0</span>
+                        <span>/110</span>
+                    </div>
+                </div>
+                <div class="pass-status" id="passStatus"></div>
+                <div class="score-details" id="scoreDetails"></div>
+                
+                <div class="domain-results" id="domainResults"></div>
+                
+                <div class="wrong-answers-section">
+                    <h3><i class="fas fa-times-circle"></i> Réponses incorrectes - Revue détaillée</h3>
+                    <div id="wrongAnswersContainer"></div>
+                </div>
+                
+                <button id="restartBtn" class="btn-primary btn-restart"><i class="fas fa-redo"></i> Nouvel examen</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <i class="fas fa-shield-haltered"></i>
+                <span>CompTIA Security+ SY0-701</span>
+            </div>
+            <div class="social-links">
+                <a href="" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-discord"></i></a>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2026 - Simulateur d'examen à but éducatif. Non affilié à CompTIA. | POS</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
